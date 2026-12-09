@@ -9,6 +9,7 @@ import { UsuariosModule } from './usuarios/usuarios.module.js';
 import { CargosModule } from './cargos/cargos.module.js';
 import { PersonalModule } from './personal/personal.module.js';
 import { CategoriasModule } from './categorias/categorias.module.js';
+import { ProductosModule } from './productos/productos.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,6 +26,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     CargosModule,
     PersonalModule,
     CategoriasModule,
+    ProductosModule,
   ],
   controllers: [AppController],
   providers: [AppService],
