@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { UsuariosModule } from './usuarios/usuarios.module.js';
 import { CargosModule } from './cargos/cargos.module.js';
 import { PersonalModule } from './personal/personal.module.js';
+import { CategoriasModule } from './categorias/categorias.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     UsuariosModule,
     CargosModule,
     PersonalModule,
+    CategoriasModule,
   ],
   controllers: [AppController],
   providers: [AppService],
