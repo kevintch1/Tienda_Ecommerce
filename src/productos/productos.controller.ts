@@ -1,0 +1,49 @@
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseIntPipe,
+} from '@nestjs/common';
+
+import { ProductosService } from './productos.service.js';
+import { CreateProductoDto } from './dto/create-producto.dto.js';
+import { UpdateProductoDto } from './dto/update-producto.dto.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+
+@Roles('ADMIN')
+@Controller('productos')
+export class ProductosController {
+  constructor(private readonly productosService: ProductosService) { }
+
+  @Post()
+  create(@Body() createProductoDto: CreateProductoDto) {
+    return this.productosService.create(createProductoDto);
+  }
+
+  @Get()
+  findAll() {
+    return this.productosService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.productosService.findOne(id);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateProductoDto: UpdateProductoDto,
+  ) {
+    return this.productosService.update(id, updateProductoDto);
+  }
+
+  @Delete(':id')
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.productosService.remove(id);
+  }
+}

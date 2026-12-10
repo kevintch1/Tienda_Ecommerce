@@ -1,22 +1,46 @@
+
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { UsuariosModule } from './usuarios/usuarios.module.js';
+import { CargosModule } from './cargos/cargos.module.js';
+import { PersonalModule } from './personal/personal.module.js';
+import { CategoriasModule } from './categorias/categorias.module.js';
+import { ProductosModule } from './productos/productos.module.js';
+import { InventarioModule } from './inventario/inventario.module.js';
+import { ProveedoresModule } from './proveedores/proveedores.module.js';
+import { ComprasModule } from './compras/compras.module.js';
+import { VentasModule } from './ventas/ventas.module.js';
+import { CajasModule } from './cajas/cajas.module.js';
+import { ClientesModule } from './clientes/clientes.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
-    // then run `npx @nestjs/observe link` to write your key pair into .env.
     ObserveModule.forRoot({
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'tienda_ecommerce',
     }),
+    PrismaModule,
+    AuthModule,
+    UsuariosModule,
+    CargosModule,
+    PersonalModule,
+    CategoriasModule,
+    ProductosModule,
+    InventarioModule,
+    ProveedoresModule,
+    ComprasModule,
+    VentasModule,
+    CajasModule,
+    ClientesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }

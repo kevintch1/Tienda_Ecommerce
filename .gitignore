@@ -48,6 +48,10 @@ lerna-debug.log*
 # temp directory
 .temp
 .tmp
+# Herramientas y habilidades locales de desarrollo
+.agents/
+.claude/
+.windsurf/
 
 # Runtime data
 pids
