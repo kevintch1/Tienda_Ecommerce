@@ -21,6 +21,7 @@ import { CarritoModule } from './carrito/carrito.module.js';
 import { PedidosModule } from './pedidos/pedidos.module.js';
 import { EntregasModule } from './entregas/entregas.module.js';
 import { PagosModule } from './pagos/pagos.module.js';
+import { DevolucionesModule } from './devoluciones/devoluciones.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -49,6 +50,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PedidosModule,
     EntregasModule,
     PagosModule,
+    DevolucionesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
