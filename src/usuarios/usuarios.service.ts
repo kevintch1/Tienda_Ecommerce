@@ -9,7 +9,7 @@ import { UpdateUsuarioDto } from './dto/update-usuario.dto.js';
 
 @Injectable()
 export class UsuariosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async findAll() {
     return this.prisma.usuario.findMany({
@@ -104,7 +104,7 @@ export class UsuariosService {
         'code' in error &&
         error.code === 'P2002'
       ) {
-        throw new ConflictException('El correo electrónico ya está registrado');
+        throw new ConflictException('El correo electrï¿½nico ya estï¿½ registrado');
       }
 
       throw error;
