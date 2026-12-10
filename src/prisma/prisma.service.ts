@@ -1,6 +1,9 @@
-
-import 'dotenv/config';
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import {
+    Injectable,
+    OnModuleDestroy,
+    OnModuleInit,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../generated/prisma/client.js';
 
@@ -8,12 +11,9 @@ import { PrismaClient } from '../../generated/prisma/client.js';
 export class PrismaService
     extends PrismaClient
     implements OnModuleInit, OnModuleDestroy {
-    constructor() {
-        const connectionString = process.env.DATABASE_URL;
-
-        if (!connectionString) {
-            throw new Error('No se encontró DATABASE_URL en el archivo .env');
-        }
+    constructor(configService: ConfigService) {
+        const connectionString =
+            configService.getOrThrow<string>('DATABASE_URL');
 
         const adapter = new PrismaPg({ connectionString });
 
