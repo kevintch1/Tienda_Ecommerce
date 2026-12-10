@@ -1,4 +1,3 @@
-
 import {
   Controller,
   Get,
@@ -10,6 +9,11 @@ import {
   Patch,
 } from '@nestjs/common';
 import type { Request } from 'express';
+import {
+  ApiTags,
+  ApiBearerAuth,
+  ApiOperation,
+} from '@nestjs/swagger';
 
 import { ComprasService } from './compras.service.js';
 import { CreateCompraDto } from './dto/create-compra.dto.js';
@@ -23,6 +27,8 @@ interface AuthenticatedRequest extends Request {
   };
 }
 
+@ApiTags('Compras')
+@ApiBearerAuth()
 @Roles('ADMIN')
 @Controller('compras')
 export class ComprasController {
@@ -31,6 +37,7 @@ export class ComprasController {
   ) { }
 
   @Post()
+  @ApiOperation({ summary: 'Registrar una compra a proveedor' })
   create(
     @Body() createCompraDto: CreateCompraDto,
     @Req() request: AuthenticatedRequest,
@@ -44,16 +51,19 @@ export class ComprasController {
   }
 
   @Get()
+  @ApiOperation({ summary: 'Listar compras' })
   findAll() {
     return this.comprasService.findAll();
   }
 
   @Get(':id')
+  @ApiOperation({ summary: 'Consultar una compra por ID' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.comprasService.findOne(id);
   }
 
   @Patch(':id/confirmar')
+  @ApiOperation({ summary: 'Confirmar una compra' })
   confirmar(
     @Param('id', ParseIntPipe) id: number,
     @Req() request: AuthenticatedRequest,
@@ -65,6 +75,7 @@ export class ComprasController {
   }
 
   @Patch(':id/cancelar')
+  @ApiOperation({ summary: 'Cancelar una compra' })
   cancelar(@Param('id', ParseIntPipe) id: number) {
     return this.comprasService.cancelar(id);
   }

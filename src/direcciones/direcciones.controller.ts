@@ -9,6 +9,11 @@ import {
   Post,
   Req,
 } from '@nestjs/common';
+import {
+  ApiTags,
+  ApiBearerAuth,
+  ApiOperation,
+} from '@nestjs/swagger';
 
 import { DireccionesService } from './direcciones.service.js';
 import { CreateDireccionDto } from './dto/create-direccion.dto.js';
@@ -23,6 +28,8 @@ interface AuthenticatedRequest {
   };
 }
 
+@ApiTags('Direcciones')
+@ApiBearerAuth()
 @Roles('CLIENTE')
 @Controller('direcciones')
 export class DireccionesController {
@@ -31,6 +38,7 @@ export class DireccionesController {
   ) { }
 
   @Post()
+  @ApiOperation({ summary: 'Registrar una dirección' })
   create(
     @Req() req: AuthenticatedRequest,
     @Body() dto: CreateDireccionDto,
@@ -42,6 +50,7 @@ export class DireccionesController {
   }
 
   @Get()
+  @ApiOperation({ summary: 'Listar direcciones del cliente' })
   findAll(@Req() req: AuthenticatedRequest) {
     return this.direccionesService.findAll(
       req.user.usuarioId,
@@ -49,6 +58,7 @@ export class DireccionesController {
   }
 
   @Get(':id')
+  @ApiOperation({ summary: 'Consultar una dirección por ID' })
   findOne(
     @Param('id', ParseIntPipe) id: number,
     @Req() req: AuthenticatedRequest,
@@ -60,6 +70,7 @@ export class DireccionesController {
   }
 
   @Patch(':id')
+  @ApiOperation({ summary: 'Actualizar una dirección' })
   update(
     @Param('id', ParseIntPipe) id: number,
     @Req() req: AuthenticatedRequest,
@@ -73,6 +84,7 @@ export class DireccionesController {
   }
 
   @Delete(':id')
+  @ApiOperation({ summary: 'Eliminar una dirección' })
   remove(
     @Param('id', ParseIntPipe) id: number,
     @Req() req: AuthenticatedRequest,
@@ -84,6 +96,7 @@ export class DireccionesController {
   }
 
   @Patch(':id/predeterminada')
+  @ApiOperation({ summary: 'Marcar dirección como predeterminada' })
   marcarPredeterminada(
     @Param('id', ParseIntPipe) id: number,
     @Req() req: AuthenticatedRequest,
