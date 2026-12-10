@@ -8,6 +8,11 @@ import {
     Req,
 } from '@nestjs/common';
 import type { Request } from 'express';
+import {
+    ApiTags,
+    ApiBearerAuth,
+    ApiOperation,
+} from '@nestjs/swagger';
 
 import { EntregasService } from './entregas.service.js';
 import { ActualizarEntregaDto } from './dto/actualizar-entrega.dto.js';
@@ -21,22 +26,27 @@ interface AuthenticatedRequest extends Request {
     };
 }
 
+@ApiTags('Entregas')
+@ApiBearerAuth()
 @Roles('ADMIN')
 @Controller('entregas')
 export class EntregasController {
     constructor(private readonly entregasService: EntregasService) { }
 
     @Get()
+    @ApiOperation({ summary: 'Listar entregas' })
     findAll() {
         return this.entregasService.findAll();
     }
 
     @Get(':id')
+    @ApiOperation({ summary: 'Consultar una entrega por ID' })
     findOne(@Param('id', ParseIntPipe) id: number) {
         return this.entregasService.findOne(id);
     }
 
     @Patch(':id')
+    @ApiOperation({ summary: 'Actualizar el estado de una entrega' })
     actualizar(
         @Param('id', ParseIntPipe) id: number,
         @Body() dto: ActualizarEntregaDto,

@@ -8,6 +8,11 @@ import {
     ParseIntPipe,
     Req,
 } from '@nestjs/common';
+import {
+    ApiTags,
+    ApiBearerAuth,
+    ApiOperation,
+} from '@nestjs/swagger';
 
 import { AperturasCajaService } from './aperturas-caja.service.js';
 import { CreateAperturaCajaDto } from '../dto/create-apertura-caja.dto.js';
@@ -22,6 +27,8 @@ interface AuthenticatedRequest {
     };
 }
 
+@ApiTags('Aperturas de caja')
+@ApiBearerAuth()
 @Controller('aperturas-caja')
 @Roles('ADMIN')
 export class AperturasCajaController {
@@ -30,6 +37,7 @@ export class AperturasCajaController {
     ) { }
 
     @Post()
+    @ApiOperation({ summary: 'Abrir una sesión de caja' })
     create(
         @Body() dto: CreateAperturaCajaDto,
         @Req() req: AuthenticatedRequest,
@@ -41,16 +49,19 @@ export class AperturasCajaController {
     }
 
     @Get()
+    @ApiOperation({ summary: 'Listar aperturas de caja' })
     findAll() {
         return this.aperturasCajaService.findAll();
     }
 
     @Get(':id')
+    @ApiOperation({ summary: 'Consultar una apertura por ID' })
     findOne(@Param('id', ParseIntPipe) id: number) {
         return this.aperturasCajaService.findOne(id);
     }
 
     @Patch(':id/cerrar')
+    @ApiOperation({ summary: 'Cerrar una sesión de caja' })
     cerrar(
         @Param('id', ParseIntPipe) id: number,
         @Body() dto: CerrarAperturaCajaDto,

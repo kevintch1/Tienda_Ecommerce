@@ -1,9 +1,12 @@
+
 import { Roles } from './auth/decorators/roles.decorator.js';
 import { Controller, Get } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AppService } from './app.service.js';
 import { PrismaService } from './prisma/prisma.service.js';
 
-
+@ApiTags('Sistema')
+@ApiBearerAuth()
 @Controller()
 export class AppController {
   constructor(
@@ -13,6 +16,7 @@ export class AppController {
 
   @Roles('ADMIN')
   @Get('admin')
+  @ApiOperation({ summary: 'Verificar acceso exclusivo de administrador' })
   adminOnly() {
     return {
       message: 'Acceso permitido: administrador',
@@ -20,6 +24,7 @@ export class AppController {
   }
 
   @Get('health/database')
+  @ApiOperation({ summary: 'Comprobar conexión con PostgreSQL' })
   async checkDatabase() {
     await this.prisma.$queryRaw`SELECT 1`;
 

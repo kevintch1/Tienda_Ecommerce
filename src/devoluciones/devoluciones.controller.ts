@@ -1,4 +1,3 @@
-
 import {
     Body,
     Controller,
@@ -9,6 +8,11 @@ import {
     Post,
     Req,
 } from '@nestjs/common';
+import {
+    ApiTags,
+    ApiBearerAuth,
+    ApiOperation,
+} from '@nestjs/swagger';
 
 import { DevolucionesService } from './devoluciones.service.js';
 import { CreateDevolucionDto } from './dto/create-devolucion.dto.js';
@@ -22,6 +26,8 @@ interface AuthenticatedRequest {
     };
 }
 
+@ApiTags('Devoluciones')
+@ApiBearerAuth()
 @Controller('devoluciones')
 @Roles('ADMIN')
 export class DevolucionesController {
@@ -30,6 +36,7 @@ export class DevolucionesController {
     ) { }
 
     @Post()
+    @ApiOperation({ summary: 'Registrar una devolución' })
     create(
         @Body() dto: CreateDevolucionDto,
         @Req() req: AuthenticatedRequest,
@@ -41,16 +48,19 @@ export class DevolucionesController {
     }
 
     @Get()
+    @ApiOperation({ summary: 'Listar devoluciones' })
     findAll() {
         return this.devolucionesService.findAll();
     }
 
     @Get(':id')
+    @ApiOperation({ summary: 'Consultar una devolución por ID' })
     findOne(@Param('id', ParseIntPipe) id: number) {
         return this.devolucionesService.findOne(id);
     }
 
     @Patch(':id/aprobar')
+    @ApiOperation({ summary: 'Aprobar una devolución' })
     aprobar(
         @Param('id', ParseIntPipe) id: number,
         @Req() req: AuthenticatedRequest,
@@ -62,6 +72,7 @@ export class DevolucionesController {
     }
 
     @Patch(':id/rechazar')
+    @ApiOperation({ summary: 'Rechazar una devolución' })
     rechazar(@Param('id', ParseIntPipe) id: number) {
         return this.devolucionesService.rechazar(id);
     }
