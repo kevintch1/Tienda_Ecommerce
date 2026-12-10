@@ -15,6 +15,7 @@ import { ProveedoresModule } from './proveedores/proveedores.module.js';
 import { ComprasModule } from './compras/compras.module.js';
 import { VentasModule } from './ventas/ventas.module.js';
 import { CajasModule } from './cajas/cajas.module.js';
+import { ClientesModule } from './clientes/clientes.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -37,6 +38,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ComprasModule,
     VentasModule,
     CajasModule,
+    ClientesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
