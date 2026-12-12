@@ -9,6 +9,7 @@ import { LoggingInterceptor } from './common/logging.interceptor.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
+    rawBody: true,
   });
   app.useGlobalFilters(new PrismaExceptionFilter());
   app.useGlobalInterceptors(new LoggingInterceptor());
